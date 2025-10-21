@@ -1,0 +1,220 @@
+# Cursor Rules - My Weekly Dashboard
+
+This is the **My Weekly Dashboard** project - a personal task management system with voice commands and analytics.
+
+---
+
+## Quick Reference
+
+**Stack:** Next.js 15 + React 19 + TypeScript + Tailwind CSS + DnD Kit + Recharts  
+**Main File:** `src/app/page.tsx` (LoginPage + Dashboard components)  
+**Theme:** Dark mode (black/gray backgrounds, white text)  
+**Features:** Task management, Voice input, Charts, Notifications, Drag-and-drop
+
+---
+
+## Project Structure
+
+```
+src/app/
+├── page.tsx           # Main app (2200+ lines - LoginPage + Dashboard)
+├── login/page.tsx     # Login page
+├── layout.tsx         # Root layout
+└── globals.css        # Global styles
+```
+
+---
+
+## Coding Rules
+
+### TypeScript
+
+- ✅ Always use TypeScript (no .js/.jsx)
+- ✅ Explicit types for all functions
+- ✅ No `any` types
+- ✅ Use interfaces for object shapes
+
+### React
+
+- ✅ Functional components + hooks
+- ✅ useState for local state
+- ✅ useEffect for side effects
+- ✅ Key props for all mapped elements
+- ❌ No class components
+
+### Tailwind CSS - Dark Theme
+
+- ✅ `bg-black`, `bg-gray-800`, `bg-gray-900` for backgrounds
+- ✅ `text-white`, `text-gray-300` for text
+- ✅ Color scheme:
+  - Blue (`bg-blue-600`) - Primary, Work
+  - Green (`bg-green-600`) - Completed
+  - Red (`bg-red-600`) - Delete, Urgent
+  - Yellow (`bg-yellow-500`) - Personal
+  - Purple (`bg-purple-600`) - Voice
+- ✅ Responsive: `grid-cols-1 md:grid-cols-3`
+- ❌ No custom CSS unless absolutely necessary
+
+### State Management
+
+- Tasks are stored in three arrays:
+  - `previousWeekTasks` - Previous week
+  - `tasks` - This week (current)
+  - `nextWeekTasks` - Next week
+- Task structure:
+  ```typescript
+  {
+    text: string;
+    completed: boolean;
+    category: 'Work' | 'Personal' | 'Urgent';
+    deadline?: string;
+    subtasks?: { text: string; completed: boolean }[];
+  }
+  ```
+- ⚠️ Don't change state structure without updating all references
+
+---
+
+## Important Features
+
+### Voice Recognition
+
+- Uses Web Speech API (`SpeechRecognition`)
+- Auto-cleanup of filler words ("um", "uh", "like")
+- Two modes:
+  1. Voice input for tasks (🎤 Voice button)
+  2. Voice commands (Command Mode)
+
+### Voice Commands
+
+Add new commands in `processVoiceCommand()`:
+
+```typescript
+else if (command.includes('your keyword')) {
+  // Your logic
+  showFeedback('✅ Success message');
+  stopCommandMode();
+}
+```
+
+### Drag & Drop
+
+- Uses @dnd-kit/core
+- Tasks can move within and across weeks
+- Maintain unique IDs: `prev-task-{index}`, `task-{index}`, `next-task-{index}`
+
+### Notifications
+
+- Browser Notification API
+- Checks every 60 seconds
+- Triggers: 1h before deadline, overdue tasks
+
+---
+
+## UI Guidelines
+
+### Visual Hierarchy
+
+1. Priority coloring (top 3 tasks = red gradient)
+2. Overdue tasks = bold red border
+3. Completed tasks = line-through, bottom
+4. Progress bars = circular per week
+
+### Accessibility
+
+- High contrast (white on dark)
+- Focus states: `focus:ring-2 focus:ring-blue-500`
+- Keyboard navigation support
+
+---
+
+## When Adding Features
+
+1. **Check AI_CONTEXT.md** - Full project docs
+2. **Follow existing patterns** - Look at similar code
+3. **Maintain dark theme** - All UI black/gray/white
+4. **Update types** - TypeScript first
+5. **Test voice** - If voice-related
+6. **Responsive design** - Mobile-first
+
+---
+
+## Common Tasks
+
+### Add New Task Property
+
+```typescript
+// 1. Update Task type
+type Task = { ..., newProp?: Type };
+
+// 2. Update initial states
+const [tasks, setTasks] = useState<Task[]>([...]);
+
+// 3. Update UI
+```
+
+### Add Chart
+
+```typescript
+<div className="bg-gray-800 rounded-lg p-4">
+  <h3 className="text-lg font-semibold text-white mb-3">Title</h3>
+  <ResponsiveContainer width="100%" height={200}>
+    <ChartComponent data={data}>{/* Config with dark theme */}</ChartComponent>
+  </ResponsiveContainer>
+</div>
+```
+
+### Add Voice Command
+
+```typescript
+// In processVoiceCommand()
+else if (command.includes('command text')) {
+  // Action
+  showFeedback('✅ Message');
+}
+```
+
+---
+
+## Don't Break
+
+- ❌ Drag-and-drop (DnD Kit setup)
+- ❌ Voice recognition error handling
+- ❌ Dark theme consistency
+- ❌ State management (3 separate task arrays)
+
+---
+
+## Important Notes
+
+- **No persistence** - Tasks lost on refresh (localStorage/DB TBD)
+- **Single user** - Hardcoded login (Shalin/1234)
+- **Browser compatibility** - Speech API Chrome/Edge only
+- **Large file** - `page.tsx` is 2200+ lines (consider splitting if adding more)
+
+---
+
+## File Reference
+
+| What          | Where                             |
+| ------------- | --------------------------------- |
+| Main logic    | `src/app/page.tsx`                |
+| Full docs     | `AI_CONTEXT.md`                   |
+| Copilot rules | `.github/copilot-instructions.md` |
+| Dependencies  | `package.json`                    |
+
+---
+
+## Best Practices
+
+1. **Read AI_CONTEXT.md first** - Before major changes
+2. **Match existing patterns** - Code consistency
+3. **Dark theme always** - Black/gray/white only
+4. **TypeScript strict** - No shortcuts
+5. **Test voice features** - In Chrome/Edge
+6. **Mobile responsive** - Test different viewports
+
+---
+
+**Version:** 1.0  
+**Last Updated:** October 21, 2025

@@ -1,0 +1,78 @@
+# AI Context - [PROJEKTNAME]
+
+## 🎯 Projekt-Identifikation
+- **Projektname**: [PROJEKTNAME]
+- **Verzeichnis**: `[projekt-verzeichnis-name]`
+- **Zweck**: [Kurze Beschreibung des Projektzwecks]
+- **Zielgruppe**: [Wer nutzt das System? Z.B. Admins, Enduser, Intern, etc.]
+
+## 🔑 Authentifizierung
+- **System**: [Z.B. Supabase Auth, NextAuth, Custom, etc.]
+- **User-Typ**: [Z.B. Admin, Customer, Public, etc.]
+- **Session-Management**: [Z.B. Supabase Sessions, JWT, etc.]
+- **Relevante Tabellen**: 
+  - `[tabelle1]` - [Beschreibung]
+  - `[tabelle2]` - [Beschreibung]
+
+## 📁 Projekt-Struktur
+- `/app` - Next.js App Directory
+  - `/[route1]` - [Beschreibung]
+  - `/[route2]` - [Beschreibung]
+  - `/[route3]` - [Beschreibung]
+- `/components` - React Komponenten
+  - `/ui` - Wiederverwendbare UI-Komponenten
+  - `[MainComponent].tsx` - [Beschreibung]
+- `/lib` - Utilities & Services
+  - `/[service]` - [Beschreibung]
+- `/api` - API Routes (falls vorhanden)
+
+## 🔗 Verwandte Projekte
+*Optional: Liste verwandter Projekte oder Services*
+- **[Projektname]**: `[../pfad]`
+  - [Kurze Beschreibung und Abgrenzung]
+
+## 📝 Datenbank
+- **System**: [Z.B. Supabase PostgreSQL, MySQL, MongoDB, etc.]
+- **Vollständige Schema-Dokumentation**: Siehe `docs/DATABASE_ANALYSIS.md` (falls vorhanden)
+- **Wichtige Tabellen**:
+  - `[tabelle1]` - [Beschreibung & Zweck]
+  - `[tabelle2]` - [Beschreibung & Zweck]
+  - `[tabelle3]` - [Beschreibung & Zweck]
+
+> **💡 TIPP**: Für detaillierte Informationen zu Tabellenstrukturen, Beziehungen, Indizes und Beispiel-Queries siehe `docs/DATABASE_ANALYSIS.md`
+
+## 🚨 Häufige Verwechslungen vermeiden
+*Optional: Liste mögliche Verwechslungen oder wichtige Abgrenzungen*
+1. **[Begriff/Feature A]** = [Klare Definition]
+2. **[Begriff/Feature B]** = [Klare Definition]
+
+## 🔧 Technologie-Stack
+- **Framework**: [Z.B. Next.js 14+ (App Router)]
+- **UI**: [Z.B. React, TypeScript, Tailwind CSS]
+- **Auth**: [Z.B. Supabase Auth, NextAuth]
+- **Database**: [Z.B. Supabase PostgreSQL, Prisma + PostgreSQL]
+- **State Management**: [Z.B. React Hooks, Zustand, Redux]
+- **Weitere Tools**: [Z.B. React Query, Zod, etc.]
+
+## 📊 Hauptfeatures
+*Liste die Kernfunktionalitäten des Systems*
+- **[Feature 1]**: [Kurze Beschreibung]
+- **[Feature 2]**: [Kurze Beschreibung]
+- **[Feature 3]**: [Kurze Beschreibung]
+
+## 🔐 Sicherheit & Berechtigungen
+*Optional: Wichtige Sicherheitsaspekte*
+- **RLS Policies**: [Ja/Nein, Details]
+- **API Security**: [Beschreibung]
+- **Rollen-System**: [Falls vorhanden]
+
+## 🌍 Deployment
+*Optional: Deployment-Infos*
+- **Environment**: [Z.B. Docker, Vercel, Custom Server]
+- **URL**: [Production URL]
+- **CI/CD**: [Z.B. GitHub Actions, GitLab CI]
+
+---
+
+*Letzte Aktualisierung: [Datum]*
+*Template Version: 1.0*
